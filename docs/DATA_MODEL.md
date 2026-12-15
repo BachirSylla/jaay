@@ -384,7 +384,7 @@ Toutes : `security definer`, `set search_path = ''`, vérification du rôle en p
 | `get_supplier_lots(p_supplier_id)` | owner, admin | Lots avec quantités et coûts. |
 | `get_dashboard(p_shop_id, p_from, p_to)` | tous | JSON : CA, nb sacs, nb ventes, répartition canal/paiement, top modèles, stock bas ; **plus** marge, dépenses, bénéfice net, soldes fournisseurs **si owner/admin**. Pour un manager, limité à ses propres ventes. |
 | `get_customer_stats(p_shop_id)` | tous | Par client : nb achats, total dépensé, dernier achat. |
-| `get_public_catalog(p_slug text)` | `anon` | Boutique (nom, logo, WhatsApp) + modèles `is_public`, non archivés, `qty_available > 0`, photos, prix seulement si `show_public_prices`. `grant execute … to anon`. |
+| `get_public_catalog(p_slug text)` | `anon` | Boutique (nom, logo, WhatsApp) + modèles `is_public`, non archivés (en stock ou non, voir DECISIONS 2026-12-15), photos, prix seulement si `show_public_prices`. `grant execute … to anon`. |
 
 **Exemple FIFO à reproduire en test** : lot A = 10 sacs à 5 000 F reçus le 1er septembre ; lot B = 10 sacs à 5 500 F reçus le 20 septembre. Vente de 12 sacs à 8 000 F → A : 10 × 5 000 = 50 000 F ; B : 2 × 5 500 = 11 000 F. Coût 61 000 F, CA 96 000 F, marge 35 000 F, solde fournisseur +61 000 F, reste 8 sacs dans B. Annulation → A et B reviennent à 10 disponibles chacun, solde 0.
 

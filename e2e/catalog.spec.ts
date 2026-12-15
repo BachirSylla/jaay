@@ -49,6 +49,11 @@ test.beforeAll(async () => {
   const { owner, shop, client } = await seedOwnerShop("cat-owner", "Awa Catalogue", "Zz Catalogue");
   const demo = await seedDemoData(client, shop.id);
   await seedDemoStock(client, shop.id, demo);
+  // Public but never received: still listed (the shop can fetch it from the supplier).
+  const { error } = await client
+    .from("products")
+    .insert({ shop_id: shop.id, name: "Sac chez le fournisseur", suggested_price: 9000 });
+  if (error) throw error;
   slug = shop.slug;
   ownerEmail = owner.email;
   cabasId = demo.products[0].id;
@@ -59,7 +64,8 @@ test("anonymous visitors see the public catalog and can order on WhatsApp", asyn
   await expect(page.getByRole("link", { name: /Zz Catalogue/ })).toBeVisible();
   await expect(page.getByText("Cabas cuir grainé")).toBeVisible();
   await expect(page.getByLabel("8 000 F").first()).toBeVisible();
-  // Hidden from the catalog, and sold out: not listed.
+  // Out of stock in the shop but public: listed. Hidden from the catalog: not listed.
+  await expect(page.getByText("Sac chez le fournisseur")).toBeVisible();
   await expect(page.getByText("Sac de voyage week-end")).toHaveCount(0);
 
   const order = page.getByRole("link", { name: "Commander — Cabas cuir grainé" });

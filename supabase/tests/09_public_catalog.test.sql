@@ -45,8 +45,8 @@ select is(
 select is(
   (select jsonb_agg(p ->> 'name') from jsonb_array_elements(
      public.get_public_catalog('zz-catalog-shop-x') -> 'products') p),
-  '["A"]'::jsonb,
-  'only public, non-archived products in stock are listed');
+  '["A", "B", "E"]'::jsonb,
+  'public, non-archived products are listed, in stock or not');
 select is(
   (public.get_public_catalog('zz-catalog-shop-x') -> 'products' -> 0 ->> 'price')::bigint,
   8000::bigint, 'the suggested price is shown when the shop allows it');
